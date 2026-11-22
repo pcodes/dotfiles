@@ -146,8 +146,6 @@ their plugins resolve.
 | Plugin | Marketplace | For |
 | --- | --- | --- |
 | `superpowers` | `superpowers-dev` | brainstorming, TDD, systematic debugging |
-| `vercel` | `claude-plugins-official` | Next.js, AI SDK, deploys |
-| `supabase` | `claude-plugins-official` | Postgres, auth, storage |
 | `lua-lsp` | `claude-plugins-official` | Lua language server |
 | `pyright-lsp` | `claude-plugins-official` | Python language server |
 | `rust-analyzer-lsp` | `claude-plugins-official` | Rust language server |
@@ -175,10 +173,7 @@ nothing.
 `fnm` does not cover this. Hooks run under a non-interactive `/bin/sh`, which
 never sources the `fnm env` line in `.zshrc`, so a per-project Node stays
 invisible to them. Hooks want `node` on the system PATH: `pacman -S nodejs`.
-
-The `vercel` plugin needs it for the same reason — its three SessionStart hooks
-are Node scripts too, and they fail the same silent way. `superpowers` is
-unaffected; it shells through `hooks/run-hook.cmd` instead.
+`superpowers` is unaffected; it shells through `hooks/run-hook.cmd` instead.
 
 ### Skills
 
