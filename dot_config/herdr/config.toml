@@ -8,6 +8,17 @@ prefix = "ctrl+a"
 previous_tab = ["prefix+p", "alt+h"]
 next_tab = ["prefix+n", "alt+l"]
 
+# fzf pane switcher (~/Code/herdr-fzf), most recently focused pane first. It
+# takes prefix+g over from the built-in goto picker, which needs more key
+# presses per jump. Runs as a popup command rather than a plugin action
+# because that opens faster.
+[[keys.command]]
+key = "prefix+g"
+type = "popup"
+command = "~/Code/herdr-fzf/bin/herdr-fzf"
+width = "70%"
+height = "50%"
+
 [ui]
 status_indicators = "symbols"
 # Tabs along the bottom, where tmux keeps its status line.
