@@ -74,7 +74,8 @@ and reopen kitty.
 
 [herdr](https://herdr.dev) is a terminal multiplexer for coding agents. Its
 config takes tmux's Ctrl+A prefix, puts the tab row at the bottom, and adds
-Alt+H / Alt+L for previous / next tab (Alt+J/K stay with LazyVim). herdr's own
+Alt+H / Alt+L for previous / next tab and Alt+Shift+K / Alt+Shift+J for
+previous / next workspace (plain Alt+J/K stay with LazyVim). herdr's own
 settings screen can write to `~/.config/herdr/config.toml`, so after changing
 something there, `chezmoi re-add` brings it back here. `.zshrc` loads its
 completions, and its agent skill lives in claude-skills, regenerated with

@@ -7,6 +7,10 @@ prefix = "ctrl+a"
 # bottom, and not Alt+J/K, which LazyVim uses to move lines.
 previous_tab = ["prefix+p", "alt+h"]
 next_tab = ["prefix+n", "alt+l"]
+# Step up/down the sidebar's workspace list. Shift keeps plain Alt+J/K free
+# for LazyVim's move-line.
+previous_workspace = "alt+shift+k"
+next_workspace = "alt+shift+j"
 
 # fzf pane switcher (~/Code/herdr-fzf), most recently focused pane first. It
 # takes prefix+g over from the built-in goto picker, which needs more key
