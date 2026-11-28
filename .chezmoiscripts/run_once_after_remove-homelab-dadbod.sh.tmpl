@@ -1,0 +1,18 @@
+{{- if and (hasKey . "personal") (not .personal) -}}
+#!/bin/sh
+# On a machine answered no to `personal`, removes the homelab database config
+# that chezmoi wrote there before; .chezmoiignore keeps it from coming back.
+# Runs once per machine. Exact paths only: work connections in plugins/local.lua
+# and any queries added by hand stay.
+
+set -eu
+
+nvim={{ joinPath .chezmoi.destDir ".config/nvim" | quote }}
+
+rm -f -- "$nvim/lua/plugins/dadbod.lua"
+for q in databases roles sessions tables; do
+    rm -f -- "$nvim/dbui_queries/$q.sql"
+done
+# Only if nothing else is left in it.
+rmdir -- "$nvim/dbui_queries" 2>/dev/null || true
+{{ end -}}

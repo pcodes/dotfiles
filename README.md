@@ -95,6 +95,9 @@ completions, and its agent skill lives in claude-skills, regenerated with
 [LazyVim](https://www.lazyvim.org/) as the base; the files here are
 customizations on top of it.
 
+`dadbod.lua` and `dbui_queries/` hold homelab database connections and are
+personal-only. Work connections go in `lua/plugins/local.lua`.
+
 ## bat
 
 Themed with Tokyo Night Moon, fetched as an external. `bat` only discovers

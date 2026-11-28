@@ -73,7 +73,9 @@ nothing warns when a host file stops matching, it just stops being sourced.
 `.chezmoi.toml.tmpl` asks one question at `chezmoi init`, including the
 bootstrap's `chezmoi init --apply pcodes`: `personal`, a bool stored in the
 untracked `~/.config/chezmoi/chezmoi.toml`. True on the MacBook Air and the
-CachyOS box, false on the work Mac. It gates the Claude Code config (below).
+CachyOS box, false on the work Mac and the work Linux devserver. It gates the
+Claude Code config (below) and the other personal-only paths under Conditional
+Ignore.
 
 The key is absent from a config that `chezmoi init` has not regenerated from
 this template, and `missingkey=error` makes a bare `.personal` fail there. Read
@@ -185,11 +187,17 @@ what makes the externally-fetched theme selectable. It re-runs when the hash of
 `run_once_after_remove-claude-config.sh.tmpl` renders empty unless `personal` is
 false, and chezmoi skips empty scripts. See Claude Code config.
 
+`run_once_after_remove-homelab-dadbod.sh.tmpl` is the same pattern for nvim's
+homelab database config: `dadbod.lua` and the four `dbui_queries` files, by
+exact path. `.chezmoiremove` can't do this one, because chezmoi skips removing
+a path that `.chezmoiignore` also lists.
+
 ### Conditional Ignore
 `.chezmoiignore` excludes repo docs (`README.md`, `CLAUDE.md`) from being applied to `$HOME`.
 It also gates files by OS: `.zprofile` is macOS-only, and the kitty
 `.desktop` override is Linux-only.
-`.claude` and `.config/1Password` are skipped where `personal` is not true.
+`.claude`, `.config/1Password`, nvim's `dadbod.lua` and `dbui_queries` are
+skipped where `personal` is not true.
 
 ### 1Password SSH agent
 `dot_config/1Password/ssh/agent.toml` lists the vaults the agent serves keys

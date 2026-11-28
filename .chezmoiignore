@@ -27,7 +27,11 @@ CLAUDE.md
 # A config with no `personal` key counts as not personal.
 # The 1Password agent.toml is too: it replaces the agent's default vault list,
 # so on the work Mac it would stop serving keys from the work account.
+# dadbod.lua and its queries are too: they connect to homelab databases. Work
+# connections go in ~/.config/nvim/lua/plugins/local.lua.
 {{ if not (dig "personal" false .) }}
 .claude
 .config/1Password
+.config/nvim/lua/plugins/dadbod.lua
+.config/nvim/dbui_queries
 {{ end }}
