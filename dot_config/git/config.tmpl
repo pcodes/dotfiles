@@ -33,6 +33,61 @@
 
 [column]
 	ui = auto
+{{- if dig "personal" false . }}
+
+# Personal machines only. These need a recent git -- zdiff3 2.35, updateRefs
+# 2.38 -- and the work machines' versions are unknown; an older git fails every
+# merge on an unknown conflictstyle. Git merges repeated sections, so these
+# extend the ones above.
+
+[push]
+	# Push annotated tags that point at the commits being pushed, so a release
+	# tag does not stay behind on this machine.
+	followTags = true
+
+[fetch]
+	# Drop remote-tracking branches the server has deleted, so `git branch -r`
+	# and completion list only branches that still exist.
+	prune = true
+	# The same for tags. This also deletes local tags the server lacks, including
+	# ones never pushed; followTags above pushes annotated ones with commits.
+	pruneTags = true
+
+[merge]
+	# Conflict markers include the common ancestor between the two sides, so it
+	# is clear what each side changed. zdiff3 trims lines both sides share.
+	conflictstyle = zdiff3
+
+[rebase]
+	# Stash uncommitted changes before a rebase and restore them after, instead
+	# of refusing to start.
+	autoStash = true
+	# Move branches stacked on the rebased commits along with them, instead of
+	# leaving them on the old commits.
+	updateRefs = true
+	# Place fixup! and squash! commits under their targets in `git rebase -i`.
+	autoSquash = true
+
+[diff]
+	# Color moved blocks apart from added and removed lines, so a moved function
+	# does not read as a deletion plus a rewrite.
+	colorMoved = plain
+
+[commit]
+	# Show the staged diff under the message in the commit editor. Git strips it
+	# from the message on save.
+	verbose = true
+
+[tag]
+	# `git tag` sorts versions numerically: v1.10 after v1.9, not between v1.1
+	# and v1.2.
+	sort = version:refname
+
+[help]
+	# For a mistyped command, offer the closest match and ask, instead of only
+	# failing.
+	autocorrect = prompt
+{{- end }}
 {{- with lookPath "gh" }}
 
 # gh keeps the GitHub token in the system keychain; this hands it to git so HTTPS
