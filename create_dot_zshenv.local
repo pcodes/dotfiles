@@ -1,0 +1,14 @@
+# Machine-local environment, created once and never overwritten or committed.
+# The place for work variables -- proxies, package registries, cloud profiles --
+# and anything else that must stay off GitHub.
+#
+# Sourced at the end of ~/.zshenv, so every zsh reads it: scripts, `ssh host
+# cmd`, editors and agents included. Keep it fast and print nothing. Settings
+# only an interactive shell needs, such as aliases, go in ~/.zshrc.local.
+#
+# To put a directory ahead of the system ones, add it to my_path, not path:
+#
+#   my_path=(/opt/work/bin $my_path)
+#
+# ~/.zshenv applies my_path right after this file. On macOS, ~/.zprofile applies
+# it again after path_helper reorders PATH.

@@ -67,3 +67,12 @@ fi
 export VISUAL=$EDITOR
 
 export LANG=en_US.UTF-8
+
+### MACHINE CONFIG ###
+# ~/.zshenv.local -- this machine's environment, never committed. Last, so it
+# can override anything above.
+[[ -f $HOME/.zshenv.local ]] && source $HOME/.zshenv.local
+
+# Applies whatever the local file added to my_path. `typeset -U` makes this a
+# reorder, not a duplicate.
+path=($my_path $path)

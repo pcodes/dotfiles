@@ -38,7 +38,8 @@ Files ending in `.tmpl` are processed with Go templates. Key template variables:
 ### Shell Config Layout
 Split by which shells zsh sources each file for:
 - `dot_zshenv.tmpl` - every zsh, including non-interactive. `PATH`, `EDITOR`,
-  `LANG`, `GOPATH`, Homebrew.
+  `LANG`, `GOPATH`, Homebrew. Sources `~/.zshenv.local` last, then re-applies
+  `$my_path` so directories the local file added to it outrank the system ones.
 - `dot_zprofile` - login shells. Re-prepends `$my_path` to undo macOS
   `path_helper` reordering. Skipped off macOS via `.chezmoiignore`.
 - `dot_zshrc.tmpl` - interactive shells. Oh My Zsh, prompt, aliases, completions.
@@ -57,6 +58,11 @@ The last two load after the aliases, so both can override what `.zshrc` itself
 defines. Nothing loads before Oh My Zsh any more — settings OMZ reads as it
 loads (`plugins`, `ZSH_THEME`, `zstyle`) are set in the template, which is the
 only thing that runs early enough.
+
+The table covers interactive shells. Environment that `ssh host cmd`, scripts
+and editors need goes in the untracked `~/.zshenv.local` instead. Its `PATH`
+additions go in `my_path`, never `path` directly, or macOS `path_helper`
+demotes them in login shells.
 
 `<host>` is baked in at apply time: `LocalHostName` on macOS, `.chezmoi.hostname`
 elsewhere. Not `hostname` — that follows DHCP and drifts between names on one
@@ -84,6 +90,7 @@ drops it.
 ### Local Customization Pattern
 `create_` files are created once and never overwritten, so machine-local edits
 survive `chezmoi apply`:
+- `create_dot_zshenv.local` - environment for every zsh, sourced last by `.zshenv`
 - `create_dot_zshrc.local`
 - `dot_config/exact_kitty/create_local.conf` - kitty local settings, included last
 - `dot_config/exact_wezterm/create_local.lua` - Wezterm local settings module

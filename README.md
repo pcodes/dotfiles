@@ -220,6 +220,13 @@ aliases, late enough to override anything `zshrc` defines.
 Nothing loads before Oh My Zsh, so `plugins`, `ZSH_THEME` and `zstyle` have to
 be set in the template itself.
 
+All three are for interactive shells. A machine's environment — work proxies,
+registries, cloud profiles, extra `PATH` entries — goes in `~/.zshenv.local`,
+which `zshenv` sources last, so `ssh host cmd` and scripts see it too. A
+directory that must outrank the system ones goes in `my_path`
+(`my_path=(/opt/work/bin $my_path)`), not `path`: `zshenv` re-applies `my_path`
+after the local file, and `zprofile` again after `path_helper`.
+
 `<host>` is `LocalHostName` on macOS rather than `hostname`, because `hostname`
 follows DHCP and drifts between names on the same machine. It's resolved when
 chezmoi applies, so renaming a machine means renaming its `hosts/` file and
@@ -227,6 +234,7 @@ re-applying.
 
 Files prefixed `create_` are written once and never overwritten:
 
+- `~/.zshenv.local` — environment for every zsh, interactive or not
 - `~/.zshrc.local`
 - `~/.config/kitty/local.conf` — kitty settings, included last
 - `~/.config/wezterm/local.lua` — WezTerm settings module
