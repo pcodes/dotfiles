@@ -5,9 +5,9 @@
 # file -- nothing warns when a host file stops matching, it just silently stops
 # being sourced.
 #
-# Sourced last of the tracked files, after <os>.zsh, so it wins over that.
-# Work-machine settings do not go here; they go in ~/.zshrc.local.post, which is
-# never committed.
+# Sourced after the aliases in ~/.zshrc, so it can override them. ~/.zshrc.local
+# loads after this file and wins over it. Work-machine settings do not go here,
+# since this file is committed; they go in ~/.zshrc.local.
 
 # Runs a command (default: claude) as the homelab-laptop 1Password service
 # account, which can read only the Homelab vault. The token is read from
