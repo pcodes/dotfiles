@@ -240,6 +240,11 @@ Files prefixed `create_` are written once and never overwritten:
 - `~/.config/wezterm/local.lua` — WezTerm settings module
 - `~/.config/nvim/lua/plugins/local.lua` — extra Neovim plugins
 
+Both terminal directories are `exact_`, so an apply deletes any file there that
+chezmoi doesn't track. Extra local files survive if they're named `local-*.conf`
+(kitty) or `local-*.lua` (WezTerm), which `.chezmoiignore` skips, and so does
+kitty's `ssh.conf`.
+
 ## Linters + Formatters
 
 - Lua: LuaFormatter

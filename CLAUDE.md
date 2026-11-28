@@ -104,6 +104,12 @@ removing a file from this repo actually removes it from the machine: `exact_bat`
 `exact_` applies per directory and does not descend, so a subdirectory that
 should be exact needs the prefix too.
 
+`.chezmoiignore` paths survive `exact_` cleanup. That is how a machine keeps
+extra files in the terminal directories: kitty's `local-*.conf` and `ssh.conf`,
+and WezTerm's `local-*.lua`, which `local.conf` / `local.lua` pull in. Any
+other untracked file there is deleted, including ones kitty writes itself, like
+`current-theme.conf`.
+
 Verified: `exact_` does **not** touch files supplied by `.chezmoiexternal.toml`
 (the bat theme survives), and does **not** touch `create_` files or their local
 edits. `nvim/lua/plugins` is deliberately left inexact — plugin files get dropped

@@ -1,6 +1,15 @@
 README.md
 CLAUDE.md
 
+# Machine-local extras inside the exact_ terminal directories, which otherwise
+# lose every untracked file on apply. local.conf can `include` a local-*.conf
+# kept next to it, and local.lua can `require` a local-*.lua. The patterns must
+# not match plain local.conf or local.lua, or chezmoi would stop creating them.
+# ssh.conf configures `kitten ssh`, which differs per machine.
+.config/kitty/local-*.conf
+.config/kitty/ssh.conf
+.config/wezterm/local-*.lua
+
 # .zprofile exists only to repair the PATH ordering that macOS's path_helper
 # undoes. No other platform runs path_helper, so nothing to repair there.
 {{ if ne .chezmoi.os "darwin" }}
