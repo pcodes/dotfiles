@@ -1,0 +1,3 @@
+# Machine-local tmux settings, created once and never overwritten or committed.
+# ~/.tmux.conf sources this file after its own settings, so anything here wins.
+# It comes before TPM loads, so @plugin lines here get installed with the rest.

@@ -95,6 +95,8 @@ survive `chezmoi apply`:
 - `dot_config/exact_kitty/create_local.conf` - kitty local settings, included last
 - `dot_config/exact_wezterm/create_local.lua` - Wezterm local settings module
 - `dot_config/nvim/lua/plugins/create_local.lua` - Neovim local plugins
+- `create_dot_tmux.conf.local` - sourced by `.tmux.conf` before TPM, so its
+  `@plugin` lines install too
 
 ### Exact Directories
 `exact_` directories delete anything in the target that isn't in the source, so

@@ -69,6 +69,8 @@ and reopen kitty.
 ## Tmux
 
 `tmux.conf` installs TPM on first run and loads plugins from there.
+`~/.tmux.conf.local` is sourced after the tracked settings and before TPM, so it
+can override them and add `@plugin` lines of its own.
 
 ## herdr
 
@@ -239,6 +241,7 @@ Files prefixed `create_` are written once and never overwritten:
 - `~/.config/kitty/local.conf` — kitty settings, included last
 - `~/.config/wezterm/local.lua` — WezTerm settings module
 - `~/.config/nvim/lua/plugins/local.lua` — extra Neovim plugins
+- `~/.tmux.conf.local` — tmux settings and plugins, sourced before TPM
 
 Both terminal directories are `exact_`, so an apply deletes any file there that
 chezmoi doesn't track. Extra local files survive if they're named `local-*.conf`
