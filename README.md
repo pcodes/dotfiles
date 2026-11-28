@@ -95,6 +95,11 @@ completions, and its agent skill lives in claude-skills, regenerated with
 [LazyVim](https://www.lazyvim.org/) as the base; the files here are
 customizations on top of it.
 
+Personal machines get a base set of extras, imported in `lua/config/lazy.lua`,
+a template that leaves them out where `personal` is false. Extras added with
+`:LazyExtras` go to `lazyvim.json`, which is untracked, so each machine picks
+its own; on a work machine those are the only ones.
+
 `dadbod.lua` and `dbui_queries/` hold homelab database connections and are
 personal-only. Work connections go in `lua/plugins/local.lua`.
 
@@ -250,7 +255,7 @@ Files prefixed `create_` are written once and never overwritten:
 - `~/.zshrc.local`
 - `~/.config/kitty/local.conf` — kitty settings, included last
 - `~/.config/wezterm/local.lua` — WezTerm settings module
-- `~/.config/nvim/lua/plugins/local.lua` — extra Neovim plugins
+- `~/.config/nvim/lua/plugins/local.lua` — extra Neovim plugins and option overrides
 - `~/.tmux.conf.local` — tmux settings and plugins, sourced before TPM
 
 Both terminal directories are `exact_`, so an apply deletes any file there that

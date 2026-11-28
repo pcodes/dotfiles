@@ -74,8 +74,8 @@ nothing warns when a host file stops matching, it just stops being sourced.
 bootstrap's `chezmoi init --apply pcodes`: `personal`, a bool stored in the
 untracked `~/.config/chezmoi/chezmoi.toml`. True on the MacBook Air and the
 CachyOS box, false on the work Mac and the work Linux devserver. It gates the
-Claude Code config (below) and the other personal-only paths under Conditional
-Ignore.
+Claude Code config (below), the other personal-only paths under Conditional
+Ignore, and Neovim's base LazyVim extras.
 
 The key is absent from a config that `chezmoi init` has not regenerated from
 this template, and `missingkey=error` makes a bare `.personal` fail there. Read
@@ -96,9 +96,15 @@ survive `chezmoi apply`:
 - `create_dot_zshrc.local`
 - `dot_config/exact_kitty/create_local.conf` - kitty local settings, included last
 - `dot_config/exact_wezterm/create_local.lua` - Wezterm local settings module
-- `dot_config/nvim/lua/plugins/create_local.lua` - Neovim local plugins
+- `dot_config/nvim/lua/plugins/create_local.lua` - Neovim local plugins, and
+  option overrides: its top-level code runs after `config/options.lua`
 - `create_dot_tmux.conf.local` - sourced by `.tmux.conf` before TPM, so its
   `@plugin` lines install too
+
+Neovim's base LazyVim extras are imported in `lua/exact_config/lazy.lua.tmpl`,
+on personal machines only, after `lazyvim.plugins` and before `plugins`
+(LazyVim warns on any other order). `lazyvim.json` is untracked and holds each
+machine's own extras; on a work machine those are all of them.
 
 ### Git config
 `dot_config/git/config.tmpl` targets `~/.config/git/config`, leaving
