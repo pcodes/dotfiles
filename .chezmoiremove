@@ -10,5 +10,12 @@
 # fpath, and compinit would not have loaded that filename anyway; it wants
 # `_chezmoi`, which Homebrew's chezmoi formula already installs into
 # $HOMEBREW_PREFIX/share/zsh/site-functions.
+#
+# ~/.gitconfig, on personal machines only. chezmoi writes git config to
+# ~/.config/git/config, which leaves ~/.gitconfig to the work machines' own
+# tooling. On a personal machine the old copy would repeat every setting.
 .profile
 .zsh_completions
+{{- if dig "personal" false . }}
+.gitconfig
+{{- end }}

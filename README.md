@@ -72,6 +72,13 @@ and reopen kitty.
 `~/.tmux.conf.local` is sourced after the tracked settings and before TPM, so it
 can override them and add `@plugin` lines of its own.
 
+## Git
+
+chezmoi writes `~/.config/git/config`, not `~/.gitconfig`. Git reads both, the
+XDG one first, so on a work machine `~/.gitconfig` belongs to the work tooling
+and anything it sets wins. On personal machines `.chezmoiremove` deletes the
+`~/.gitconfig` chezmoi used to write there.
+
 ## herdr
 
 [herdr](https://herdr.dev) is a terminal multiplexer for coding agents. Its

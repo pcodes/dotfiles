@@ -98,6 +98,13 @@ survive `chezmoi apply`:
 - `create_dot_tmux.conf.local` - sourced by `.tmux.conf` before TPM, so its
   `@plugin` lines install too
 
+### Git config
+`dot_config/git/config.tmpl` targets `~/.config/git/config`, leaving
+`~/.gitconfig` to the work machines' own tooling; git reads it second, so it
+wins. `.chezmoiremove` deletes `~/.gitconfig` on personal machines only, where
+it is chezmoi's old copy. Drop that entry once both personal machines have
+applied.
+
 ### Exact Directories
 `exact_` directories delete anything in the target that isn't in the source, so
 removing a file from this repo actually removes it from the machine: `exact_bat`,
