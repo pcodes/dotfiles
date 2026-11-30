@@ -27,6 +27,11 @@ To open a page in my running Firefox: `open -a Firefox <url-or-file>` on the Mac
 - **This does not mean fewer comments.** Explaining *why the current code is shaped the way it is* is valuable and should be kept — "this must run before X, because X invokes path_helper internally" is current-state rationale, not history.
 - Same rule for docs and config files, not just source.
 
+## Documentation
+
+- **Load the `documenting-codebases` skill** before writing or rewriting a README, runbook, how-it-works or reference page, and before a pass over code comments.
+- **When docs and code disagree, follow the code** and tell me about the disagreement.
+
 ## Show me the work, don't describe it
 
 - **Bias hard toward putting the actual artifact in front of me.** If you built or tested something I could look at — a page, a chart, a UI, a rendered document, a diff of real output — open it in Firefox or screenshot it and show it inline. Don't summarize what it looks like and wait for me to ask.
